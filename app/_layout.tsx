@@ -56,8 +56,28 @@ const SCREEN_OPTIONS = {
 const INDEX_OPTIONS = {
   headerLargeTitle: true,
   title: 'Country List',
-  headerRight: () => <FilterIcon />,
+  headerRight: () => (
+    <View className="flex-row gap-4">
+      <GalleryIcon />
+      <FilterIcon />
+    </View>
+  ),
 } as const;
+
+function GalleryIcon() {
+  const { colors } = useColorScheme();
+  return (
+    <Link href="/gallery" asChild>
+      <Pressable className="opacity-80">
+        {({ pressed }) => (
+          <View className={cn(pressed ? 'opacity-50' : 'opacity-90')}>
+            <Icon name="image-outline" color={colors.foreground} />
+          </View>
+        )}
+      </Pressable>
+    </Link>
+  );
+}
 
 function FilterIcon() {
   const { colors } = useColorScheme();
